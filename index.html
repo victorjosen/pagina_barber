@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090708">
+  <title>Bárbara concept | Boutique</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="img" id="brandLogo" href="#" aria-label="Bárbara concept, inicio">
+      <img src="img/logo.png" alt="Bárbara concept" class="logo-img">
+    </a>
+
+    <nav class="desktop-nav" aria-label="Navegación principal">
+      <a href="#catalogo">Tienda</a>
+      <a href="#categorias">Categorías</a>
+      <a href="#novedades">Novedades</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="admin-open" id="adminOpen" hidden>Administrar</button>
+      <button class="menu-button" id="menuButton" aria-label="Abrir menú">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div class="intro-copy">
+        <p class="eyebrow">UNA FORMA DE EXPRESARTE</p>
+        <h1>Tu estilo, <em>tu esencia.</em></h1>
+        <p class="intro-text">Piezas seleccionadas para acompañar cada versión de ti.</p>
+        <a class="primary-button" href="#catalogo">Descubrir colección <span>↗</span></a>
+      </div>
+    <div class="hero-art" id="novedades" aria-label="Novedades y promociones">
+        <div class="hero-slides" id="heroSlides">
+          <div class="hero-slide active">
+            <img src="img/photo_4970008989999500667_w (1).jpg" alt="Bárbara concept novedades">
+            <div class="hero-caption">
+              <span>BARBARA CONCEPT</span>
+              <b>NEW COLLECTION</b>
+            </div>
+          </div>
+        </div>
+        <button class="hero-arrow prev" id="prevSlide" type="button" aria-label="Anterior">‹</button>
+        <button class="hero-arrow next" id="nextSlide" type="button" aria-label="Siguiente">›</button>
+        <div class="hero-dots" id="heroDots" role="tablist" aria-label="Cambiar novedad"></div>
+      </div>
+      </section>
+    <section class="categories-section" id="categorias">
+      <div class="section-heading">
+        <p class="eyebrow">EXPLORA</p>
+        <h2>Encuentra tu estilo</h2>
+      </div>
+      <div class="category-list">
+        <button class="category active" data-category="Todo"><span>✧</span>Todo</button>
+        <button class="category" data-category="Ropa"><span>♧</span>Ropa</button>
+        <button class="category" data-category="Carteras"><span>⌁</span>Carteras</button>
+        <button class="category" data-category="Accesorios"><span>◇</span>Accesorios</button>
+        <button class="category" data-category="Ofertas"><span>☆</span>Ofertas</button>
+      </div>
+    </section>
+
+    <section class="catalog-section" id="catalogo">
+      <div class="catalog-heading">
+        <div>
+          <p class="eyebrow">SELECCIÓN BARBARA</p>
+          <h2>Favoritos de la boutique</h2>
+        </div>
+        <label class="search-box">
+          <span>⌕</span>
+          <input id="searchInput" type="search" placeholder="Buscar productos..." aria-label="Buscar productos">
+        </label>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+      <p class="empty-state" id="emptyState" hidden>No encontramos productos con esa búsqueda.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">Bárbara <b>concept ✦</b></div>
+    <p>Elegancia en cada detalle.</p>
+    <small>© <span id="year"></span> Bárbara concept. Todos los derechos reservados.</small>
+  </footer>
+
+  <!-- Panel administrativo (oculto por defecto) -->
+  <div class="overlay" id="adminOverlay" hidden>
+    <section class="admin-panel" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+      <div class="admin-heading">
+        <div>
+          <p class="eyebrow">GESTIÓN DE LA BOUTIQUE</p>
+          <h2 id="adminTitle">Panel administrativo</h2>
+        </div>
+        <button class="close-button" id="adminClose" aria-label="Cerrar">×</button>
+      </div>
+
+      <div class="admin-summary">
+        <div><small>Productos publicados</small><strong id="totalProducts">0</strong></div>
+        <div><small>Unidades disponibles</small><strong id="totalStock">0</strong></div>
+      </div>
+
+      <form id="productForm" class="product-form">
+        <h3 id="formTitle">Agregar producto</h3>
+        <input type="hidden" id="productId">
+        <div class="form-grid">
+          <label>Nombre del producto
+            <input id="productName" required maxlength="70" placeholder="Ej. Bolso Burgundy">
+          </label>
+          <label>Categoría
+            <select id="productCategory">
+              <option>Ropa</option>
+              <option>Calzado</option>
+              <option>Accesorios</option>
+            </select>
+          </label>
+          <label>Precio (USD)
+            <input id="productPrice" type="number" min="0" step="0.01" required placeholder="45.00">
+          </label>
+          <label>Unidades disponibles
+            <input id="productStock" type="number" min="0" step="1" required placeholder="10">
+          </label>
+          <label class="full">URL de la fotografía
+            <input id="productImage" type="url" required placeholder="https://...">
+          </label>
+          <label class="check-label">
+            <input id="productOffer" type="checkbox"> Marcar como oferta
+          </label>
+        </div>
+        <div class="form-actions">
+          <button class="primary-button" type="submit" id="saveProduct">Guardar producto</button>
+          <button class="secondary-button" type="button" id="cancelEdit" hidden>Cancelar edición</button>
+        </div>
+      </form>
+
+      <div class="admin-list-heading">
+        <h3>Inventario</h3>
+        <span>Editar o eliminar productos</span>
+      </div>
+      <div class="inventory-list" id="inventoryList"></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
