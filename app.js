@@ -1,5 +1,5 @@
 // 1. CONFIGURACIÓN PRINCIPAL (pon aquí tu enlace de wa.link)
-const WA_LINK_URL = "https://wa.link/tu_codigo_aqui";
+const WA_LINK_URL = "https://wa.me/584120714799";
 const STORAGE_KEY = "barbaraConceptCatalog_v3";
 
 const starterProducts = [
