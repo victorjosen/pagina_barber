@@ -924,7 +924,62 @@ main {
 /* Teléfono */
 @media (max-width: 520px) {
   .site-header .logo-img {
-    max-height: 60px;
+    max-height: 48px;
+  }
+
+  .hero-art {
+    height: 230px;
+    border-radius: 5px 32px 5px 32px;
+  }
+
+  .product-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* Botón flotante WhatsApp */
+/* === BOTÓN FLOTANTE WHATSAPP (ESQUINA INFERIOR DERECHA) === */
+.ws-float {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  left: auto;
+  top: auto;
+  z-index: 25;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  background: var(--wine);
+  color: var(--cream);
+  border: 1px solid #b84c65;
+  border-radius: 50px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .48);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  transition: transform .22s ease, background-color .22s ease, box-shadow .22s ease;
+}
+
+.ws-float:hover {
+  background: #a3344e;
+  transform: translateY(-3px);
+  box-shadow: 0 16px 34px rgba(133, 34, 53, .45);
+}
+
+.ws-float:active {
+  transform: translateY(-1px) scale(.98);
+}
+
+.ws-float-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  display: block;
+}
+
+/* Teléfono */
+@media (max-width: 520px) {
+  .site-header .logo-img {
+    max-height: 48px;
   }
 
   .hero-art {
@@ -936,3 +991,108 @@ main {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+
+
+/* Teléfono */
+@media (max-width: 520px) {
+  .site-header .logo-img {
+    max-height: 48px;
+  }
+
+  .hero-art {
+    height: 230px;
+    border-radius: 5px 32px 5px 32px;
+  }
+
+  .product-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* === BOTÓN FLOTANTE WHATSAPP (ESQUINA INFERIOR DERECHA) === */
+.ws-float {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  left: auto;
+  top: auto;
+  z-index: 25;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  background: var(--wine);
+  color: var(--cream);
+  border: 1px solid #b84c65;
+  border-radius: 50px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .48);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  transition: transform .22s ease, background-color .22s ease, box-shadow .22s ease;
+}
+
+.ws-float:hover {
+  background: #a3344e;
+  transform: translateY(-3px);
+  box-shadow: 0 16px 34px rgba(133, 34, 53, .45);
+}
+
+.ws-float:active {
+  transform: translateY(-1px) scale(.98);
+}
+
+.ws-float-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  display: block;
+}
+
+@media (max-width: 520px) {
+  .ws-float {
+    right: 14px;
+    bottom: 16px;
+    left: auto;
+    padding: 12px;
+  }
+
+  .ws-float-label {
+    display: none;
+  }
+
+  .ws-float-icon {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+/* === BARRA DE SCROLL EN ROSADO === */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #c95b76 #140b0e;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #140b0e;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #d86b86, #a83854);
+  border-radius: 999px;
+  border: 2px solid #140b0e;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #eb829c, #be4361);
+}
+
+}
+
+
